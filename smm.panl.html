@@ -1,0 +1,1825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMM Panel - Social Media Marketing</title>
+    <!-- Bootstrap 5 CDN -->
+    <link rel="stylesheet" href="g:\New folder (4)\bootstrap-5.0.2-dist\css\bootstrap.css">
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --neon-green: #00ff9d;
+            --neon-cyan: #00e0ff;
+            --dark-bg: #0a0a0f;
+            --card-bg: #12121f;
+            --text-light: #f0f0f0;
+            --section-padding: 80px 0;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* Navigation */
+        .navbar {
+            background-color: rgba(10, 10, 15, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(0, 255, 157, 0.2);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar-brand {
+            color: var(--neon-green) !important;
+            font-weight: 700;
+            font-size: 1.8rem;
+            letter-spacing: 1px;
+        }
+        
+        .nav-link {
+            color: var(--text-light) !important;
+            margin: 0 10px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-link:hover {
+            color: var(--neon-cyan) !important;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--neon-cyan);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .btn-login {
+            background: transparent;
+            border: 1px solid var(--neon-green);
+            color: var(--neon-green);
+            padding: 8px 20px;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-login:hover {
+            background: var(--neon-green);
+            color: var(--dark-bg);
+            box-shadow: 0 0 15px var(--neon-green);
+        }
+        
+        .btn-signup {
+            background: linear-gradient(45deg, var(--neon-green), var(--neon-cyan));
+            border: none;
+            color: var(--dark-bg);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-signup:hover {
+            box-shadow: 0 0 15px var(--neon-cyan);
+            transform: translateY(-2px);
+        }
+        
+        /* Hero Section */
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 100px 0 50px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-content h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 800;
+            margin-bottom: 25px;
+            background: linear-gradient(45deg, var(--neon-green), var(--neon-cyan));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1.2;
+        }
+        
+        .hero-content p {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            margin-bottom: 30px;
+            color: #b0b0b0;
+            line-height: 1.6;
+        }
+        
+        .hero-btns .btn {
+            padding: 12px 30px;
+            margin-right: 15px;
+            margin-bottom: 10px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary-custom {
+            background: linear-gradient(45deg, var(--neon-green), var(--neon-cyan));
+            border: none;
+            color: var(--dark-bg);
+        }
+        
+        .btn-primary-custom:hover {
+            box-shadow: 0 0 20px var(--neon-cyan);
+            transform: translateY(-3px);
+        }
+        
+        .btn-outline-custom {
+            border: 1px solid var(--neon-green);
+            color: var(--neon-green);
+            background: transparent;
+        }
+        
+        .btn-outline-custom:hover {
+            background: var(--neon-green);
+            color: var(--dark-bg);
+            box-shadow: 0 0 15px var(--neon-green);
+        }
+        
+        /* Login Form */
+        .login-form {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 40px 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(0, 255, 157, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .login-form::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(0, 255, 157, 0.1), transparent);
+            transform: rotate(45deg);
+            animation: shine 6s infinite linear;
+        }
+        
+        @keyframes shine {
+            0% {
+                transform: rotate(45deg) translateX(-100%);
+            }
+            100% {
+                transform: rotate(45deg) translateX(100%);
+            }
+        }
+        
+        .form-title {
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--neon-cyan);
+            font-weight: 700;
+            font-size: 1.8rem;
+        }
+        
+        .form-control {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 12px 15px;
+            color: var(--text-light);
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 0 0.2rem rgba(0, 224, 255, 0.25);
+            color: var(--text-light);
+        }
+        
+        .form-check-input:checked {
+            background-color: var(--neon-green);
+            border-color: var(--neon-green);
+        }
+        
+        .form-check-label {
+            color: #b0b0b0;
+        }
+        
+        .forgot-password {
+            color: var(--neon-cyan);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .forgot-password:hover {
+            color: var(--neon-green);
+            text-decoration: underline;
+        }
+        
+        .btn-login-form {
+            background: linear-gradient(45deg, var(--neon-green), var(--neon-cyan));
+            border: none;
+            color: var(--dark-bg);
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: 600;
+            width: 100%;
+            margin: 20px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-login-form:hover {
+            box-shadow: 0 0 15px var(--neon-cyan);
+            transform: translateY(-2px);
+        }
+        
+        .signup-link {
+            text-align: center;
+            color: #b0b0b0;
+        }
+        
+        .signup-link a {
+            color: var(--neon-green);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .signup-link a:hover {
+            color: var(--neon-cyan);
+            text-decoration: underline;
+        }
+        
+        /* Services Section */
+        .services-section {
+            padding: var(--section-padding);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--text-light);
+        }
+        
+        .section-title p {
+            color: #b0b0b0;
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .service-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            height: 100%;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--neon-green);
+            box-shadow: 0 10px 30px rgba(0, 255, 157, 0.1);
+        }
+        
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--neon-cyan);
+        }
+        
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--text-light);
+        }
+        
+        .service-card p {
+            color: #b0b0b0;
+        }
+        
+        /* Content Sections */
+        .content-section {
+            padding: var(--section-padding);
+        }
+        
+        .content-block {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(0, 255, 157, 0.1);
+        }
+        
+        .content-block h1 {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            color: var(--neon-green);
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .content-block h2 {
+            font-size: 1.5rem;
+            color: var(--neon-cyan);
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+        
+        .content-block p {
+            color: #b0b0b0;
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+        
+        .content-block ul {
+            padding-left: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .content-block li {
+            color: #b0b0b0;
+            line-height: 1.7;
+            margin-bottom: 10px;
+        }
+        
+        .highlight {
+            color: var(--neon-green);
+            font-weight: 600;
+        }
+        
+        /* Image & Text Sections */
+        .image-text-section {
+            padding: var(--section-padding);
+        }
+        
+        .image-text-block {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 60px;
+        }
+        
+        .image-side {
+            flex: 1;
+            text-align: center;
+            padding: 0 20px;
+        }
+        
+        .image-side img {
+            width: 100%;
+            max-width: 450px;
+            animation: float 4s ease-in-out infinite;
+        }
+        
+        .text-side {
+            flex: 1;
+            padding: 0 20px;
+        }
+        
+        .text-side h2 {
+            color: var(--neon-cyan);
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            margin-bottom: 20px;
+        }
+        
+        .text-side p {
+            color: #b0b0b0;
+            line-height: 1.8;
+            font-size: 1rem;
+            margin-bottom: 15px;
+        }
+        
+        /* Cards Section */
+        .cards-section {
+            padding: var(--section-padding);
+        }
+        
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+        
+        .card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--neon-green), var(--neon-cyan));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+            z-index: 2;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 255, 157, 0.3);
+        }
+        
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--neon-green);
+            transition: all 0.4s ease;
+        }
+        
+        .card:hover .card-icon {
+            transform: scale(1.2);
+            color: var(--neon-cyan);
+        }
+        
+        .card-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--text-light);
+        }
+        
+        .card-content {
+            color: #b0b0b0;
+            line-height: 1.6;
+            flex-grow: 1;
+        }
+        
+        .features {
+            margin-top: 15px;
+            list-style-type: none;
+            padding-left: 0;
+        }
+        
+        .features li {
+            margin-bottom: 8px;
+            padding-left: 24px;
+            position: relative;
+        }
+        
+        .features li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--neon-green);
+            font-weight: bold;
+        }
+        
+        .card-footer {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .btn {
+            background: linear-gradient(to right, var(--neon-green), var(--neon-cyan));
+            color: var(--dark-bg);
+            border: none;
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 255, 157, 0.3);
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 255, 157, 0.5);
+        }
+        
+        .tag {
+            background: rgba(0, 255, 157, 0.2);
+            color: var(--neon-cyan);
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        /* Testimonials Section */
+        .testimonials-section {
+            padding: var(--section-padding);
+        }
+        
+        .testimonials-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+        
+        .testimonial-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .testimonial-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 224, 255, 0.15);
+        }
+        
+        .testimonial-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--neon-green), var(--neon-cyan));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+        
+        .testimonial-card:hover:before {
+            transform: scaleX(1);
+        }
+        
+        .quote-icon {
+            font-size: 1.8rem;
+            color: var(--text-light);
+            margin-bottom: 15px;
+            transition: all 0.4s ease;
+        }
+        
+        .testimonial-card:hover .quote-icon {
+            color: var(--neon-cyan);
+            transform: scale(1.2) rotate(5deg);
+        }
+        
+        .testimonial-text {
+            color: #b0b0b0;
+            line-height: 1.7;
+            margin-bottom: 20px;
+            font-style: italic;
+            transition: all 0.3s ease;
+        }
+        
+        .testimonial-card:hover .testimonial-text {
+            color: var(--text-light);
+        }
+        
+        .client-info {
+            display: flex;
+            align-items: center;
+            margin-top: 25px;
+            transition: all 0.3s ease;
+        }
+        
+        .testimonial-card:hover .client-info {
+            transform: translateX(10px);
+        }
+        
+        .avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--neon-green), var(--neon-cyan));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark-bg);
+            font-weight: bold;
+            font-size: 1.5rem;
+            margin-right: 15px;
+            transition: all 0.4s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .testimonial-card:hover .avatar {
+            transform: scale(1.1);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .client-details h3 {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            margin-bottom: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .testimonial-card:hover .client-details h3 {
+            color: var(--neon-cyan);
+        }
+        
+        .client-details p {
+            color: #b0b0b0;
+            font-size: 0.9rem;
+        }
+        
+        .rating {
+            color: #fbbf24;
+            font-size: 1.2rem;
+            letter-spacing: 5px;
+            margin: 15px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .testimonial-card:hover .rating {
+            transform: scale(1.1);
+            letter-spacing: 7px;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 60px 0;
+            flex-wrap: wrap;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 20px;
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: all 0.4s ease;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .stat-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 224, 255, 0.3);
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--neon-cyan);
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            color: #b0b0b0;
+            font-size: 0.9rem;
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin: 30px 0;
+        }
+        
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #b0b0b0;
+            margin: 0 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .dot.active {
+            background: var(--neon-cyan);
+            transform: scale(1.2);
+        }
+        
+        .dot:hover {
+            background: var(--neon-cyan);
+            transform: scale(1.3);
+        }
+        
+        /* Footer Styles */
+        footer {
+            background: var(--card-bg);
+            color: var(--text-light);
+            padding: 60px 0 30px;
+            margin-top: 60px;
+            border-top: 1px solid rgba(0, 255, 157, 0.1);
+        }
+        
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+        
+        .footer-section h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+            color: var(--neon-cyan);
+        }
+        
+        .footer-section h3:after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--neon-cyan);
+            border-radius: 2px;
+        }
+        
+        .footer-section p {
+            color: #b0b0b0;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        
+        .footer-links {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: #b0b0b0;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+        
+        .footer-links a:hover {
+            color: var(--neon-cyan);
+            transform: translateX(5px);
+        }
+        
+        .footer-links i {
+            margin-right: 10px;
+            color: var(--neon-cyan);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: var(--text-light);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background: var(--neon-cyan);
+            color: var(--dark-bg);
+            transform: translateY(-5px);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #b0b0b0;
+            font-size: 0.9rem;
+        }
+        
+        /* Particles Background */
+        #particles-js {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+        
+        /* Floating Icons */
+        .floating-icon {
+            position: absolute;
+            font-size: 1.5rem;
+            color: rgba(0, 255, 157, 0.3);
+            z-index: -1;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        /* Background Dots */
+        .background-dots {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+        }
+        
+        .dot {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: var(--neon-cyan);
+            border-radius: 50%;
+            animation: moveDots 10s linear infinite;
+        }
+        
+        /* WhatsApp Floating Button */
+        .whatsapp {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25d366;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 20px rgba(37, 211, 102, 0.5);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .whatsapp:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 25px rgba(37, 211, 102, 0.8);
+        }
+        
+        .whatsapp img {
+            width: 32px;
+            height: 32px;
+        }
+        
+        /* Animations */
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(10deg);
+            }
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+        }
+        
+        @keyframes moveDots {
+            0% { 
+                transform: translateY(0) scale(1); 
+                opacity: 0.8; 
+            }
+            50% { 
+                opacity: 0.5; 
+            }
+            100% { 
+                transform: translateY(-100vh) scale(0.8); 
+                opacity: 0; 
+            }
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .image-text-block {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .text-side {
+                padding: 0;
+                margin-top: 30px;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .hero-content h1 {
+                font-size: 2.8rem;
+            }
+            
+            .login-form {
+                margin-top: 50px;
+            }
+            
+            .image-text-block {
+                flex-direction: column;
+            }
+            
+            .text-side {
+                padding: 0;
+                margin-top: 30px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero-content p {
+                font-size: 1rem;
+            }
+            
+            .hero-btns .btn {
+                display: block;
+                width: 100%;
+                margin-bottom: 15px;
+            }
+            
+            .navbar-nav {
+                text-align: center;
+                margin-top: 15px;
+            }
+            
+            .nav-link {
+                margin: 5px 0;
+            }
+            
+            .testimonials-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats {
+                gap: 20px;
+            }
+            
+            .stat-item {
+                padding: 15px;
+            }
+            
+            .stat-number {
+                font-size: 2rem;
+            }
+            
+            .footer-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .footer-section h3:after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            
+            .cards-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero-content h1 {
+                font-size: 1.8rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .service-card {
+                padding: 20px;
+            }
+            
+            .content-block {
+                padding: 20px;
+            }
+            
+            .testimonial-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-rocket me-2"></i>SMMPanel
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#services">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#api">API</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#pricing">Pricing</a>
+                    </li>
+                    <li class="nav-item me-2">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                    <li class="nav-item me-2">
+                        <a class="btn btn-login" href="#">Login</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-signup" href="#">Sign Up</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-7" data-aos="fade-right">
+                    <div class="hero-content">
+                        <h1>Get Your Social Account's Followers And Likes At One Place, Instantly</h1>
+                        <p>Save time managing your social account in one panel. Where people buy SMM services such as Facebook ads management, Instagram, YouTube, Twitter, Soundcloud, Website ads and many more!</p>
+                        <div class="hero-btns">
+                            <a href="#" class="btn btn-primary-custom">Get Started</a>
+                            <a href="#" class="btn btn-outline-custom">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-5" data-aos="fade-left" data-aos-delay="200">
+                    <div class="login-form">
+                        <h3 class="form-title">Login to Your Account</h3>
+                        <form>
+                            <div class="mb-3">
+                                <input type="email" class="form-control" placeholder="E-mail" required>
+                            </div>
+                            <div class="mb-3">
+                                <input type="password" class="form-control" placeholder="Password" required>
+                            </div>
+                            <div class="mb-3 form-check d-flex justify-content-between align-items-center">
+                                <div>
+                                    <input type="checkbox" class="form-check-input" id="rememberMe">
+                                    <label class="form-check-label" for="rememberMe">Remember me</label>
+                                </div>
+                                <a href="#" class="forgot-password">Forget password?</a>
+                            </div>
+                            <button type="submit" class="btn btn-login-form">Login</button>
+                            <div class="signup-link">
+                                Don't have account yet? <a href="#">Sign Up</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Floating Icons -->
+        <div class="floating-icon" style="top: 20%; left: 5%; animation-delay: 0s;">
+            <i class="fab fa-instagram"></i>
+        </div>
+        <div class="floating-icon" style="top: 60%; left: 10%; animation-delay: 1s;">
+            <i class="fab fa-facebook"></i>
+        </div>
+        <div class="floating-icon" style="top: 30%; right: 8%; animation-delay: 2s;">
+            <i class="fab fa-twitter"></i>
+        </div>
+        <div class="floating-icon" style="top: 70%; right: 5%; animation-delay: 3s;">
+            <i class="fab fa-youtube"></i>
+        </div>
+        
+        <!-- Particles Background -->
+        <div id="particles-js"></div>
+    </section>
+
+    <!-- Image & Text Section -->
+    <section class="image-text-section">
+        <div class="container">
+            <div class="image-text-block">
+                <div class="image-side" data-aos="fade-right">
+                    <img src="pic/best_service.png" alt="SMM Illustration">
+                </div>
+                <div class="text-side" data-aos="fade-left">
+                    <h2>Best SMM Marketing Services!</h2>
+                    <p>
+                        We provide the cheapest SMM Reseller Panel services amongst our competitors.
+                        If you're looking for a super-easy way to offer additional marketing services to your existing and new clients, look no further! 
+                        Our site offers that and more!
+                    </p>
+                    <p>
+                        You can resell our services on any site or link through API, start building stronger relationships, 
+                        and make great profits. We do the work so you can focus on what you do best. 
+                        Expand your business without extra expense or headaches!
+                    </p>
+                </div>
+            </div>
+            
+            <div class="image-text-block">
+                <div class="text-side" data-aos="fade-right">
+                    <h2>Get Your Social Account's Followers And Likes At One Place, Instantly</h2>
+                    <p>
+                        Save time managing your social account in one panel. Where people buy SMM
+                        services such as Facebook ads management, Instagram, YouTube, Twitter,
+                        Soundcloud, Website ads and many more!
+                    </p>
+                    <a href="#" class="btn btn-primary-custom">Get start now!</a>
+                </div>
+                <div class="image-side" data-aos="fade-left">
+                    <img src="pic/girl_and_desk.png" alt="Social Media Growth">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Content Sections -->
+    <section class="content-section">
+        <div class="container">
+            <div class="content-block" data-aos="fade-up">
+                <h1>Pakistani Instagram Followers</h1>
+                <p><strong>AJK Followers</strong> provides <span class="highlight">best Instagram services.</span></p>
+
+                <p><strong>AJK Followers</strong> is the best & cheapest SMM Panel in Pakistan that provides Pakistan's Instagram follower services. It is a well-respected and reliable provider of Instagram services, catering to a diverse user base across the country. Our platform has garnered an outstanding reputation from numerous satisfied clients, attributing it to our consistent delivery of exceptional performance and unwavering dependability. Our primary focus lies in offering top-notch Instagram followers, likes, views, and comments, all while ensuring that our rates remain highly competitive in the market.</p>
+
+                <p>At <strong>AJK Followers SMM Panel</strong>, we pride ourselves on providing a user-friendly and hassle-free experience to all our valued customers. Our services are meticulously designed for ease of use, guaranteeing a seamless journey for each user. In addition to our dedication to convenience, we also take immense pride in our prompt and efficient service delivery. As a way to show our appreciation to our customers, we occasionally run special campaigns that offer complimentary likes, granting individuals the opportunity to benefit from Instagram likes without incurring any cost.</p>
+
+                <p>Our core values revolve around maintaining the highest standards of service quality. To achieve this, our hardworking team relentlessly strives to deliver the best possible services to our esteemed customers. Once you place an order for likes or views, our team immediately springs into action, wasting no time in initiating the fulfillment of your request. Unlike some other platforms that may cause delays, we prioritize swift responses and promptly begin delivering your selected services.</p>
+
+                <p>Customer satisfaction serves as the cornerstone of our operations. We highly value our clients and prioritize addressing their queries and concerns with utmost urgency and professionalism. Our team of Instagram followers, likes, and views experts remains available at all times to assist you and provide any necessary support, ensuring you have a smooth and enjoyable experience throughout your engagement with us.</p>
+
+                <p>As an additional assurance, we place paramount importance on the safety and security of our clients' Instagram accounts. We are fully aware of Instagram's stringent policies against bot accounts and suspicious followers. As a result, we proudly assure you that all our services consist of 100% genuine and safe followers. You can rest easy, knowing that utilizing our services will not in any way harm your Instagram account's reputation.</p>
+
+                <p>Being a responsible service provider, we unwaveringly adhere to Instagram's community standards and guidelines. This commitment to ethical practices and transparency ensures that our services fully comply with the platform's rules and regulations, safeguarding the integrity and longevity of your account.</p>
+
+                <div class="text-center mt-4">
+                    <p>© 2025 <span class="highlight">AJK Followers</span> — All Rights Reserved.</p>
+                </div>
+            </div>
+            
+            <div class="content-block" data-aos="fade-up">
+                <h1>Enhance Your Social Media Presence with Our Affordable SMM Panel Provider Services</h1>
+
+                <p>In today's digital world, social media is a powerful tool for connecting with people and making your voice heard. But getting noticed and building a strong presence can be tough, especially if you're working with a tight budget. That's where we come in! We offer <span class="highlight">affordable SMM panel services</span> that can help you enhance your social media presence. If you are looking for a cheap SMM panel website, then you are at the right place because we provide cheap and best services.</p>
+
+                <h2>Affordable Solutions, Great Quality:</h2>
+                <p>We understand that cost is an important factor, so we've made sure our services are budget-friendly. But just because we're cheap doesn't mean we compromise on quality! Our SMM panels are designed to deliver real results and genuine engagement. You'll get real followers, likes, comments, and shares that can boost your social media presence in no time.</p>
+
+                <h2>Customized to Fit Your Needs:</h2>
+                <p>We know that everyone has different goals and needs when it comes to social media. That's why our SMM panel services are flexible and customizable. Whether you're an individual looking to grow your personal brand or a business aiming to expand your online reach, we've got solutions that can be tailored to your specific requirements.</p>
+
+                <h2>Flexible Packages:</h2>
+                <p>We offer a range of flexible packages to accommodate different budgets and objectives. Whether you're just starting out and need a basic package or require more comprehensive solutions for an established brand, we have options that can be customized to meet your specific requirements. Our team is always ready to work with you to find the most suitable package that aligns with your goals and resources.</p>
+
+                <h2>Fast Delivery:</h2>
+                <p>We understand the importance of timely results in social media marketing. That's why we prioritize fast delivery in our SMM panel services. Once you place your order, our team works efficiently to ensure that you receive your likes, followers, comments, or other engagements in a timely manner. We strive to minimize any unnecessary delays, allowing you to quickly benefit from your SMM panels and make an impact on your social media platforms.</p>
+
+                <h2>Conclusion:</h2>
+                <p>Building a strong presence on social media doesn't have to be expensive. With our affordable SMM panel services, you can boost your social media presence without straining your budget. We offer great quality, customized solutions that are designed to fit your unique needs. Don't let a tight budget hold you back from achieving your social media goals. Contact us today and let us help you make a splash in the digital world!</p>
+
+                <div class="text-center mt-4">
+                    <p>© 2025 <span class="highlight">AJK Followers</span> — All Rights Reserved.</p>
+                </div>
+            </div>
+            
+            <div class="content-block" data-aos="fade-up">
+                <h1>How SMM Panels Help Boost Influencer Marketing Campaigns</h1>
+
+                <p>SMM panels have become a valuable tool for boosting influencer marketing campaigns. Influencer marketing has proven to be a powerful strategy for companies seeking to engage with their target audience and increase brand recognition. By leveraging SMM panels, marketers can enhance the effectiveness of their influencer initiatives. These panels offer various features and benefits that streamline campaign management, improve collaboration between marketers and influencers, and deliver better outcomes. Let's explore how SMM panels contribute to the success of influencer marketing campaigns.</p>
+
+                <ul>
+                    <li><strong>1. Finding the Right Influencers:</strong> SMM panels simplify the process of finding suitable influencers for a campaign. These platforms provide data and search parameters that help companies identify influencers who align with their goals and target market. This saves time and streamlines the influencer selection process.</li>
+
+                    <li><strong>2. Streamlined Communication and Collaboration:</strong> Effective communication and collaboration are crucial for successful influencer marketing campaigns. SMM panels facilitate direct messaging and content sharing, enabling seamless communication between marketers and influencers. This ensures that everyone involved is on the same page, leading to improved advertising effectiveness and streamlined collaboration.</li>
+
+                    <li><strong>3. Monitoring Campaign Performance:</strong> Measuring the effectiveness of influencer marketing efforts is essential. SMM panels provide valuable insights and data to monitor campaign performance. Brands can access data on reach, impressions, engagement rates, and conversions, allowing them to evaluate the success of their campaigns and plan data-driven strategies for the future.</li>
+
+                    <li><strong>4. Automation of Campaign Management:</strong> SMM panels automate various aspects of influencer marketing campaign management. They offer tools for tracking deadlines, scheduling posts, and managing payments. These automation features save time and ensure the smooth execution of campaigns for both companies and influencers.</li>
+
+                    <li><strong>5. Targeted Audience Reach:</strong> SMM panels assist businesses in reaching their desired target audience through influencers. These panels provide demographic and audience information, enabling companies to identify influencers with followers who match their target audience's interests, demographics, and behaviors. By ensuring that the campaign's message reaches the right people, SMM panels increase its effectiveness.</li>
+
+                    <li><strong>6. Transparency and Accountability:</strong> Transparency and accountability are essential in influencer marketing. SMM panels promote ethical behavior by upholding transparency standards. They also provide validated analytics that allow marketers to verify if influencers fulfill their commitments. This transparency fosters trust and facilitates long-term relationships between brands and influencers.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services-section">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Our Services</h2>
+                <p>We offer a wide range of social media marketing services to boost your online presence</p>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fab fa-instagram"></i>
+                        </div>
+                        <h3>Instagram Growth</h3>
+                        <p>Get real Instagram followers, likes, and comments to boost your profile engagement and visibility.</p>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fab fa-youtube"></i>
+                        </div>
+                        <h3>YouTube Promotion</h3>
+                        <p>Increase your YouTube views, subscribers, and likes to grow your channel organically.</p>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fab fa-facebook"></i>
+                        </div>
+                        <h3>Facebook Marketing</h3>
+                        <p>Boost your Facebook page with likes, followers, and shares to expand your reach.</p>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="400">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fab fa-twitter"></i>
+                        </div>
+                        <h3>Twitter Engagement</h3>
+                        <p>Increase your Twitter followers, retweets, and likes to amplify your message.</p>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="500">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fab fa-tiktok"></i>
+                        </div>
+                        <h3>TikTok Growth</h3>
+                        <p>Get more TikTok followers, likes, and views to become a trending creator.</p>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="600">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-music"></i>
+                        </div>
+                        <h3>SoundCloud Promotion</h3>
+                        <p>Increase plays, likes, and followers on your SoundCloud tracks and profile.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cards Section -->
+    <section class="cards-section">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2 class="green">What We Offer!</h2>
+                <p>Discover our premium services designed to help you grow your business and maximize profits</p>
+            </div>
+            
+            <div class="cards-container">
+                <div class="card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 class="card-title">Results</h3>
+                    <div class="card-content">
+                        <p>You can resell our services and grow your profit easily. Resellers are an important part of our SMM Panel ecosystem.</p>
+                        <ul class="features">
+                            <li>High conversion rates</li>
+                            <li>Proven success metrics</li>
+                            <li>Scalable solutions</li>
+                        </ul>
+                    </div>
+                    <div class="card-footer">
+                        <span class="tag">Popular</span>
+                        <button class="btn">Learn More</button>
+                    </div>
+                </div>
+                
+                <div class="card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3 class="card-title">Support</h3>
+                    <div class="card-content">
+                        <p>Technical support for all our services 24/7 to help you succeed with any challenges you might face.</p>
+                        <ul class="features">
+                            <li>24/7 Live chat</li>
+                            <li>Expert technicians</li>
+                            <li>Fast response time</li>
+                        </ul>
+                    </div>
+                    <div class="card-footer">
+                        <span class="tag">24/7</span>
+                        <button class="btn">Contact Us</button>
+                    </div>
+                </div>
+                
+                <div class="card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="card-icon">
+                        <i class="fas fa-medal"></i>
+                    </div>
+                    <h3 class="card-title">High Quality Services</h3>
+                    <div class="card-content">
+                        <p>Get the best high quality services and in less time here. We prioritize quality and speed in all our offerings.</p>
+                        <ul class="features">
+                            <li>Premium quality</li>
+                            <li>Fast delivery</li>
+                            <li>Quality assurance</li>
+                        </ul>
+                    </div>
+                    <div class="card-footer">
+                        <span class="tag">Premium</span>
+                        <button class="btn">View Services</button>
+                    </div>
+                </div>
+                
+                <div class="card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="card-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="card-title">Secure & Reliable</h3>
+                    <div class="card-content">
+                        <p>Our platform ensures the security of your data and provides reliable services you can count on.</p>
+                        <ul class="features">
+                            <li>Data encryption</li>
+                            <li>Secure payments</li>
+                            <li>99.9% uptime</li>
+                        </ul>
+                    </div>
+                    <div class="card-footer">
+                        <span class="tag">Secure</span>
+                        <button class="btn">Learn More</button>
+                    </div>
+                </div>
+                
+                <div class="card" data-aos="fade-up" data-aos-delay="500">
+                    <div class="card-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <h3 class="card-title">Global Reach</h3>
+                    <div class="card-content">
+                        <p>We provide services for audiences worldwide, helping you reach a global customer base.</p>
+                        <ul class="features">
+                            <li>Multiple languages</li>
+                            <li>International targeting</li>
+                            <li>Global payment options</li>
+                        </ul>
+                    </div>
+                    <div class="card-footer">
+                        <span class="tag">Worldwide</span>
+                        <button class="btn">Explore</button>
+                    </div>
+                </div>
+                
+                <div class="card" data-aos="fade-up" data-aos-delay="600">
+                    <div class="card-icon">
+                        <i class="fas fa-sync-alt"></i>
+                    </div>
+                    <h3 class="card-title">Updates & Features</h3>
+                    <div class="card-content">
+                        <p>We continuously improve our platform with new features and updates to enhance your experience.</p>
+                        <ul class="features">
+                            <li>API support</li>
+                            <li>Regular updates</li>
+                            <li>New features</li>
+                        </ul>
+                    </div>
+                    <div class="card-footer">
+                        <span class="tag">Latest</span>
+                        <button class="btn">Explore</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-5">
+                <p>Premium SMM Panel Services | All Rights Reserved</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h1>What People Say About Us?</h1>
+                <p>Our service has an extensive customer roster built on years' worth of trust. Read what our buyers think about our range of services.</p>
+            </div>
+            
+            <div class="stats">
+                <div class="stat-item" data-aos="fade-up" data-aos-delay="100">
+                    <div class="stat-number">10K+</div>
+                    <div class="stat-label">Happy Customers</div>
+                </div>
+                <div class="stat-item" data-aos="fade-up" data-aos-delay="200">
+                    <div class="stat-number">98%</div>
+                    <div class="stat-label">Satisfaction Rate</div>
+                </div>
+                <div class="stat-item" data-aos="fade-up" data-aos-delay="300">
+                    <div class="stat-number">5★</div>
+                    <div class="stat-label">Average Rating</div>
+                </div>
+                <div class="stat-item" data-aos="fade-up" data-aos-delay="400">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Support Available</div>
+                </div>
+            </div>
+            
+            <div class="testimonials-container">
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="quote-icon">
+                        <i class="fas fa-quote-left"></i>
+                    </div>
+                    <p class="testimonial-text">After trying several websites who claim to have 'fast delivery', my dad and I finally found this service. They literally started delivering 5 seconds after my payment.</p>
+                    <div class="rating">✿ ✿ ✿ ✿ ✿</div>
+                    <div class="client-info">
+                        <div class="avatar">JS</div>
+                        <div class="client-details">
+                            <h3>John Smith</h3>
+                            <p>Youtuber</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="quote-icon">
+                        <i class="fas fa-quote-left"></i>
+                    </div>
+                    <p class="testimonial-text">I cannot stress enough how happy I am with the service that I received. Thanks to all of you, my Instagram account is staying with solidity! You've not only earned yourself a loyal customer, but a friend for life.</p>
+                    <div class="rating">✿ ✿ ✿ ✿ ✿</div>
+                    <div class="client-info">
+                        <div class="avatar">KI</div>
+                        <div class="client-details">
+                            <h3>Keith Irvine</h3>
+                            <p>Instagram Model</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="quote-icon">
+                        <i class="fas fa-quote-left"></i>
+                    </div>
+                    <p class="testimonial-text">Wow! This is amazing. I have been purchasing Instagram services for over a year and never got a delay. They do a full and great job always.</p>
+                    <div class="rating">✿ ✿ ✿ ✿ ✿</div>
+                    <div class="client-info">
+                        <div class="avatar">SJ</div>
+                        <div class="client-details">
+                            <h3>Sara-Jade Davis</h3>
+                            <p>Blogger</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="pagination">
+                <div class="dot active"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section" data-aos="fade-up">
+                <h3>About Us</h3>
+                <p>We are a leading SMM panel provider with years of experience in social media marketing. Our mission is to help businesses and individuals grow their online presence.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section" data-aos="fade-up" data-aos-delay="100">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Home</a></li>
+                    <li><a href="#services"><i class="fas fa-chevron-right"></i> Services</a></li>
+                    <li><a href="#pricing"><i class="fas fa-chevron-right"></i> Pricing</a></li>
+                    <li><a href="#testimonials"><i class="fas fa-chevron-right"></i> Testimonials</a></li>
+                    <li><a href="#contact"><i class="fas fa-chevron-right"></i> Contact</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section" data-aos="fade-up" data-aos-delay="200">
+                <h3>Our Services</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Instagram Followers</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> YouTube Views</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Twitter Followers</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Facebook Likes</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> TikTok Views</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section" data-aos="fade-up" data-aos-delay="300">
+                <h3>Contact Info</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-map-marker-alt"></i> 123 Business Ave, Suite 100</a></li>
+                    <li><a href="#"><i class="fas fa-phone"></i> +1 (555) 123-4567</a></li>
+                    <li><a href="#"><i class="fas fa-envelope"></i> info@ajkfollowers.com</a></li>
+                    <li><a href="#"><i class="fas fa-clock"></i> 24/7 Customer Support</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>Copyright © 2025 AJK Followers. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- WhatsApp floating button -->
+    <a href="https://wa.me/923000000000" target="_blank" class="whatsapp">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" />
+    </a>
+
+    <!-- Bootstrap JS -->
+    <script src="g:\New folder (4)\bootstrap-5.0.2-dist\js\bootstrap.bundle.js"></script>
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <!-- Particles JS -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+        
+        // Initialize Particles.js
+        particlesJS('particles-js', {
+            particles: {
+                number: {
+                    value: 80,
+                    density: {
+                        enable: true,
+                        value_area: 800
+                    }
+                },
+                color: {
+                    value: "#00ff9d"
+                },
+                shape: {
+                    type: "circle",
+                    stroke: {
+                        width: 0,
+                        color: "#000000"
+                    }
+                },
+                opacity: {
+                    value: 0.5,
+                    random: true,
+                    anim: {
+                        enable: true,
+                        speed: 1,
+                        opacity_min: 0.1,
+                        sync: false
+                    }
+                },
+                size: {
+                    value: 3,
+                    random: true,
+                    anim: {
+                        enable: true,
+                        speed: 2,
+                        size_min: 0.1,
+                        sync: false
+                    }
+                },
+                line_linked: {
+                    enable: true,
+                    distance: 150,
+                    color: "#00e0ff",
+                    opacity: 0.2,
+                    width: 1
+                },
+                move: {
+                    enable: true,
+                    speed: 1,
+                    direction: "none",
+                    random: true,
+                    straight: false,
+                    out_mode: "out",
+                    bounce: false,
+                    attract: {
+                        enable: false,
+                        rotateX: 600,
+                        rotateY: 1200
+                    }
+                }
+            },
+            interactivity: {
+                detect_on: "canvas",
+                events: {
+                    onhover: {
+                        enable: true,
+                        mode: "grab"
+                    },
+                    onclick: {
+                        enable: true,
+                        mode: "push"
+                    },
+                    resize: true
+                },
+                modes: {
+                    grab: {
+                        distance: 140,
+                        line_linked: {
+                            opacity: 0.5
+                        }
+                    },
+                    push: {
+                        particles_nb: 4
+                    }
+                }
+            },
+            retina_detect: true
+        });
+        
+        // Create background dots
+        for (let i = 0; i < 50; i++) {
+            const dot = document.createElement('div');
+            dot.classList.add('dot');
+            dot.style.width = `${Math.random() * 6 + 4}px`;
+            dot.style.height = dot.style.width;
+            dot.style.top = `${Math.random() * 100}%`;
+            dot.style.left = `${Math.random() * 100}%`;
+            dot.style.animationDuration = `${Math.random() * 5 + 4}s`;
+            document.body.appendChild(dot);
+        }
+        
+        // Add interactive hover effects
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.card');
+            
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-10px) scale(1.02)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+            
+            // Button click effect
+            const buttons = document.querySelectorAll('.btn');
+            buttons.forEach(button => {
+                button.addEventListener('click', function() {
+                    this.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 200);
+                });
+            });
+            
+            // Testimonial pagination interaction
+            const dots = document.querySelectorAll('.dot');
+            const testimonialCards = document.querySelectorAll('.testimonial-card');
+            
+            dots.forEach((dot, index) => {
+                dot.addEventListener('click', function() {
+                    // Update active dot
+                    dots.forEach(d => d.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // In a real implementation, this would change the displayed testimonials
+                    // For this demo, we'll just add a visual effect
+                    testimonialCards.forEach(card => {
+                        card.style.opacity = '0.7';
+                        card.style.transform = 'scale(0.98)';
+                    });
+                    
+                    setTimeout(() => {
+                        testimonialCards.forEach(card => {
+                            card.style.opacity = '1';
+                            card.style.transform = 'scale(1)';
+                        });
+                    }, 300);
+                });
+            });
+            
+            // Add animation to stats on scroll
+            const statItems = document.querySelectorAll('.stat-item');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animation = 'fadeInUp 0.8s ease forwards';
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.3 });
+            
+            statItems.forEach(item => {
+                item.style.opacity = '0';
+                observer.observe(item);
+            });
+            
+            // Navbar scroll effect
+            window.addEventListener('scroll', function() {
+                const navbar = document.querySelector('.navbar');
+                if (window.scrollY > 50) {
+                    navbar.style.background = 'rgba(10, 10, 15, 0.98)';
+                    navbar.style.padding = '10px 0';
+                } else {
+                    navbar.style.background = 'rgba(10, 10, 15, 0.95)';
+                    navbar.style.padding = '15px 0';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
